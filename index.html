@@ -80,7 +80,18 @@
     .affiliation { margin: 0; color: var(--muted); }
     .email { margin: .35rem 0 0; }
 
+    .portrait {
+      float: right;
+      width: clamp(4rem, 19vw, 7.5rem);
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0 0 1rem 1.25rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
     .bio {
+      clear: both;
       margin-top: 2rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--line);
@@ -188,6 +199,8 @@
 
     <main>
       <header class="hero" id="about">
+        <img class="portrait" src="./portrait.jpg" alt="Jian Wang"
+             width="120" height="120" onerror="this.hidden = true">
         <h1>王健</h1>
         <p class="english-name" lang="en">Jian Wang</p>
         <p class="affiliation">博士后 · 南京邮电大学计算机学院 </p>
