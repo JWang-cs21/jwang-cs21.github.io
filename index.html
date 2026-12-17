@@ -3,13 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小明的个人主页</title>
-</head>
-<body>
-  <main>
-    <h1>你好，我是xxx</h1>
-    <p>Test</p>
-    <p><a href="https://github.com/xiaoming">我的 GitHub</a></p>
-  </main>
-</body>
-</html>
+  <meta name="description" content="[英文名]的学术主页，包含个人简介、研究方向和发表论文。">
+  <title>[中文名] · [英文名]</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf8f3;
+      --text: #252b28;
+      --muted: #545f59;
+      --accent: #1f604d;
+      --line: #d9dfd6;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.75 var(--sans);
+      overflow-wrap: anywhere;
+    }
+
+    .container {
+      width: min(100% - 3rem, 55rem);
+      margin-inline: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem 1.5rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .9rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    header {
+      padding-block: clamp(2.75rem, 8vw, 5.5rem);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    h1 { font-size: clamp(2.8rem, 8vw, 5.4rem); }
+
+    h1 span {
+      display: block;
+      margin-top: .65rem;
+      color: var(--accent);
+      font-size: .46em;
+    }
+
+    header p { margin: 1rem 0 0; }
+    .affiliation, .venue { color: var(--muted); }
+
+    section {
+      padding-block: 2.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin-bottom: 1.3rem;
+      font-size: clamp(1.65rem, 4vw, 2.3rem);
+    }
+
+    .bio {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 2.5rem;
+    }
+
+    .bio h3 {
+      margin: 0 0 .55rem;
+      color: var(--accent);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .bio p, .publications p { margin: 0; }
+
+    .interests, .publications {
+      margin: 0;
+      padding-left: 1
