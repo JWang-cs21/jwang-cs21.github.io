@@ -142,6 +142,23 @@
 
     #publications-heading { margin-bottom: .25rem; }
 
+    .publication-news {
+      margin: .85rem 0 1rem;
+      padding: .65rem .9rem;
+      border-left: 2px solid var(--accent);
+      background: #eef1e9;
+    }
+
+    .publication-news h3 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .publication-news ul { margin: .2rem 0 0; padding-left: 1.15rem; }
+    .publication-news time { color: var(--muted); margin-right: .4em; }
+    .publication-news a { font-weight: 600; }
+
     .publication-intro {
       margin: 0 0 .55rem;
       color: var(--muted);
@@ -190,6 +207,11 @@
 
     @media (max-width: 42rem) {
       .publication { grid-template-columns: 1fr; gap: .2rem; }
+    }
+    .ccf-a {
+      color: #b91c1c;
+      font-style: italic;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -254,6 +276,12 @@
       <section class="section" id="publications"
                lang="en" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
+        <aside class="publication-news" aria-labelledby="publication-news-heading">
+          <h3 id="publication-news-heading">News</h3>
+          <ul>
+            <li lang="zh-CN">论文《基于视觉引导多专家协同的概念擦除方法》已获《计算机学报》（<strong class="ccf-a">CCF-A</strong> 类中文期刊）录用。</li>
+          </ul>
+        </aside>
         <p class="publication-intro">Selected works:</p>
         <ul class="publication-list">
           <!-- 复制一个 li 来添加论文，按发表年份从新到旧排列 -->
@@ -262,7 +290,7 @@
             <div>
               <h3><a href="#">Fauforensics: Boosting audio-visual deepfake detection with facial action units</a></h3>
               <p><strong>Jian Wang</strong>, Baoyuan Wu, Li Liu, Qingshan Liu</p>
-              <p><cite>IEEE TIFS (中科院一区Top，<span style="color: #b91c1c;"><strong>CCF-A</strong></span>类期刊)</cite></p>
+              <p><cite>IEEE TIFS (中科院一区Top，<strong class="ccf-a">CCF-A</strong>类期刊)</cite></p>
             </div>
           </li>
           
@@ -271,7 +299,7 @@
             <div>
               <h3><a href="#">QGround: Condition-Wise Evidence Aggregation for 3D Grounding with 2D VLMs</a></h3>
               <p>Fengyun Wang, <strong>Jian Wang</strong>, Dingwei Zhang, Jinhui Tang, Qianru Sun</p>
-              <p><cite>NeurIPS (<span style="color: #b91c1c;"><strong>CCF-A</strong></span>类会议)</cite></p>
+              <p><cite>NeurIPS (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
             </div>
           </li>
 
@@ -280,16 +308,16 @@
             <div>
               <h3><a href="#">Beyond surface artifacts: Capturing shared latent forgery knowledge across modalities</a></h3>
               <p>Jingtong Dou, Chuancheng Shi, <strong>Jian Wang</strong>, Fei Shen, Zhiyong Wang, Tat-Seng Chua</p>
-              <p><cite>ACM MM (<span style="color: #b91c1c;"><strong>CCF-A</strong></span>类会议)</cite></p>
+              <p><cite>ACM MM (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
             </div>
           </li>
           
           <li class="publication">
             <span class="year">[2026]</span>
             <div>
-              <h3><a href="#">Safenexus: Discovering and steering modality-universal safety neurons in mllms</a></h3>
+              <h3 id="paper-safenexus"><a href="#">Safenexus: Discovering and steering modality-universal safety neurons in mllms</a></h3>
               <p>Jian Yu, Fei Shen, Cong Wang, <strong>Jian Wang</strong>, Lu Jin, Xiaoyu Du, Jinhui Tang, Tat-Seng Chua</p>
-              <p><cite>AAAI (<span style="color: #b91c1c;"><strong>CCF-A</strong></span>类会议)</cite></p>
+              <p><cite>AAAI (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
             </div>
           </li>
 
