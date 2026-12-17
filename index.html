@@ -60,7 +60,7 @@
     nav a { text-decoration: none; }
     nav a:hover { text-decoration: underline; }
 
-    .hero { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; }
+    .hero { padding: clamp(2.25rem, 5vw, 3.75rem) 0 2.5rem; }
 
     h1, h2 {
       margin: 0;
@@ -80,18 +80,24 @@
     .affiliation { margin: 0; color: var(--muted); }
     .email { margin: .35rem 0 0; }
 
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: clamp(.85rem, 3vw, 2rem);
+    }
+
+    .profile-details { min-width: 0; }
+
     .portrait {
-      float: right;
+      flex: 0 0 auto;
       width: clamp(4rem, 19vw, 7.5rem);
       height: auto;
       aspect-ratio: 1;
-      margin: 0 0 1rem 1.25rem;
       border-radius: 50%;
       object-fit: cover;
     }
 
     .bio {
-      clear: both;
       margin-top: 2rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--line);
@@ -199,14 +205,18 @@
 
     <main>
       <header class="hero" id="about">
-        <img class="portrait" src="./portrait.jpg" alt="Jian Wang"
-             width="120" height="120" onerror="this.hidden = true">
-        <h1>王健</h1>
-        <p class="english-name" lang="en">Jian Wang</p>
-        <p class="affiliation">博士后 · 南京邮电大学计算机学院 </p>
-        <p class="email">
-          <a href="mailto:jwang.cs@njupt.edu.cn">jwang.cs@njupt.edu.cn</a>
-        </p>
+        <div class="profile">
+          <img class="portrait" src="./portrait.jpg" alt=""
+               width="120" height="120" onerror="this.hidden = true">
+          <div class="profile-details">
+            <h1>王健</h1>
+            <p class="english-name" lang="en">Jian Wang</p>
+            <p class="affiliation">博士后 · 南京邮电大学计算机学院 </p>
+            <p class="email">
+              <a href="mailto:jwang.cs@njupt.edu.cn">jwang.cs@njupt.edu.cn</a>
+            </p>
+          </div>
+        </div>
 
         <div class="bio">
           <button class="bio-switch" id="bio-language" type="button"
