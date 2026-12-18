@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,9 +103,8 @@
       border-top: 1px solid var(--line);
     }
 
-    .bio-switch {
-      float: right;
-      margin-left: 1rem;
+    .language-switch {
+      margin-inline-start: auto;
       padding: .25rem .75rem;
       border: 1px solid var(--line);
       border-radius: .4rem;
@@ -115,7 +114,7 @@
       cursor: pointer;
     }
 
-    .bio-switch:focus-visible {
+    .language-switch:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
@@ -213,16 +212,19 @@
       font-style: italic;
       font-weight: 700;
     }
+    html:lang(zh-CN) .copy-en,
+    html:lang(en) .copy-zh { display: none; }
   </style>
 </head>
 
 <body>
   <div class="page">
-    <nav aria-label="页面导航">
-      <a href="#about">Biography</a>
-      <a href="#research" lang="en">Research Interests</a>
-      <a href="#publications" lang="en">Publications</a>
-      <a href="#academic-service">Academic Service</a>
+    <nav aria-label="Page navigation">
+      <a href="#about"><span lang="zh-CN" class="copy-zh">个人简介</span><span lang="en" class="copy-en">Biography</span></a>
+      <a href="#research"><span lang="zh-CN" class="copy-zh">研究方向</span><span lang="en" class="copy-en">Research Interests</span></a>
+      <a href="#publications"><span lang="zh-CN" class="copy-zh">论文发表</span><span lang="en" class="copy-en">Publications</span></a>
+      <a href="#academic-service"><span lang="zh-CN" class="copy-zh">学术服务</span><span lang="en" class="copy-en">Academic Service</span></a>
+      <button class="language-switch" id="page-language" type="button" lang="zh-CN" hidden>中文</button>
     </nav>
 
     <main>
@@ -231,9 +233,9 @@
           <img class="portrait" src="./portrait.jpg" alt=""
                width="120" height="120" onerror="this.hidden = true">
           <div class="profile-details">
-            <h1>王健</h1>
-            <p class="english-name" lang="en">Jian Wang</p>
-            <p class="affiliation">博士后 · 南京邮电大学计算机学院 </p>
+            <h1><span lang="zh-CN" class="copy-zh">王健</span><span lang="en" class="copy-en">Jian Wang</span></h1>
+            <p class="english-name copy-zh" lang="en">Jian Wang</p>
+            <p class="affiliation"><span lang="zh-CN" class="copy-zh">博士后 · 南京邮电大学计算机学院</span><span lang="en" class="copy-en">Postdoctoral Researcher · School of Computer Science, Nanjing University of Posts and Telecommunications</span></p>
             <p class="email">
               <a href="mailto:jwang.cs@njupt.edu.cn">jwang.cs@njupt.edu.cn</a>
             </p>
@@ -241,48 +243,42 @@
         </div>
 
         <div class="bio">
-          <button class="bio-switch" id="bio-language" type="button"
-                  lang="en" aria-controls="bio-zh-panel bio-en-panel" hidden>English</button>
-          <section id="bio-zh-panel" lang="zh-CN" aria-labelledby="bio-zh">
+          <section id="bio-zh-panel" lang="zh-CN" aria-labelledby="bio-zh" hidden>
             <h2 id="bio-zh">简介</h2>
             <p>
               博士毕业于南京理工大学，计算机科学与技术专业，导师是唐金辉教授（国家杰青）。现于南京邮电大学从事博士后工作，合作导师是刘青山教授（国家杰青）。
             </p>
           </section>
 
-          <section id="bio-en-panel" lang="en" aria-labelledby="bio-en" hidden>
+          <section id="bio-en-panel" lang="en" aria-labelledby="bio-en">
             <h2 id="bio-en">Biography</h2>
             <p>
-              I received my Ph.D. in Computer Science and Technology from Nanjing
-  University of Science and Technology under the supervision of
-  Prof. Jinhui Tang. I am currently a postdoctoral researcher at
-  Nanjing University of Posts and Telecommunications, working with
-  Prof. Qingshan Liu as my postdoctoral advisor.
+              I am a postdoctoral researcher at Nanjing University of Posts and Telecommunications, where I work with Professor Qingshan Liu. I received my Ph.D. in Computer Science and Technology from Nanjing University of Science and Technology under the supervision of Professor Jinhui Tang.
             </p>
           </section>
         </div>
       </header>
 
       <section class="section" id="research"
-               lang="en" aria-labelledby="research-heading">
-        <h2 id="research-heading">Research Interests</h2>
+               aria-labelledby="research-heading">
+        <h2 id="research-heading"><span lang="zh-CN" class="copy-zh">研究方向</span><span lang="en" class="copy-en">Research Interests</span></h2>
         <ul class="interests">
-          <li><strong>Multimedia Forensics</strong> </li>
-          <li><strong>Generative AI Safety</strong></li>
-          <li><strong>Controllable Generation</strong> </li>
+          <li><strong><span lang="zh-CN" class="copy-zh">多媒体取证</span><span lang="en" class="copy-en">Multimedia Forensics</span></strong> </li>
+          <li><strong><span lang="zh-CN" class="copy-zh">生成式AI安全</span><span lang="en" class="copy-en">Generative AI Safety</span></strong></li>
+          <li><strong><span lang="zh-CN" class="copy-zh">可控生成</span><span lang="en" class="copy-en">Controllable Generation</span></strong> </li>
         </ul>
       </section>
 
       <section class="section" id="publications"
-               lang="en" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">Publications</h2>
+               aria-labelledby="publications-heading">
+        <h2 id="publications-heading"><span lang="zh-CN" class="copy-zh">论文发表</span><span lang="en" class="copy-en">Publications</span></h2>
         <aside class="publication-news" aria-labelledby="publication-news-heading">
-          <h3 id="publication-news-heading">News</h3>
+          <h3 id="publication-news-heading"><span lang="zh-CN" class="copy-zh">最新消息</span><span lang="en" class="copy-en">News</span></h3>
           <ul>
-            <li lang="zh-CN">论文《基于视觉引导多专家协同的概念擦除方法》已获《计算机学报》（<strong class="ccf-a">CCF-A</strong> 类中文期刊）录用。</li>
+            <li><span lang="zh-CN" class="copy-zh">论文《基于视觉引导多专家协同的概念擦除方法》已获《计算机学报》（<strong class="ccf-a">CCF-A</strong> 类中文期刊）录用。</span><span lang="en" class="copy-en">Our paper “Concept Erasure via Visually Guided Multi-Expert Collaboration” has been accepted by <cite>Chinese Journal of Computers</cite> (a <strong class="ccf-a">CCF-A</strong> Chinese journal).</span></li>
           </ul>
         </aside>
-        <p class="publication-intro">Selected works:</p>
+        <p class="publication-intro"><span lang="zh-CN" class="copy-zh">部分成果：</span><span lang="en" class="copy-en">Selected works:</span></p>
         <ul class="publication-list">
           <!-- 复制一个 li 来添加论文，按发表年份从新到旧排列 -->
           <li class="publication">
@@ -290,7 +286,7 @@
             <div>
               <h3><a href="#">Fauforensics: Boosting audio-visual deepfake detection with facial action units</a></h3>
               <p><strong>Jian Wang</strong>, Baoyuan Wu, Li Liu, Qingshan Liu</p>
-              <p><cite>IEEE TIFS (中科院一区Top，<strong class="ccf-a">CCF-A</strong>类期刊)</cite></p>
+              <p><cite>IEEE TIFS (<span lang="zh-CN" class="copy-zh">中科院一区Top，</span><strong class="ccf-a">CCF-A</strong><span lang="zh-CN" class="copy-zh">类期刊</span><span lang="en" class="copy-en"> journal</span>)</cite></p>
             </div>
           </li>
           
@@ -299,7 +295,7 @@
             <div>
               <h3><a href="#">QGround: Condition-Wise Evidence Aggregation for 3D Grounding with 2D VLMs</a></h3>
               <p>Fengyun Wang, <strong>Jian Wang</strong>, Dingwei Zhang, Jinhui Tang, Qianru Sun</p>
-              <p><cite>NeurIPS (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
+              <p><cite>NeurIPS (<strong class="ccf-a">CCF-A</strong><span lang="zh-CN" class="copy-zh">类会议</span><span lang="en" class="copy-en"> conference</span>)</cite></p>
             </div>
           </li>
 
@@ -308,7 +304,7 @@
             <div>
               <h3><a href="#">Beyond surface artifacts: Capturing shared latent forgery knowledge across modalities</a></h3>
               <p>Jingtong Dou, Chuancheng Shi, <strong>Jian Wang</strong>, Fei Shen, Zhiyong Wang, Tat-Seng Chua</p>
-              <p><cite>ACM MM (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
+              <p><cite>ACM MM (<strong class="ccf-a">CCF-A</strong><span lang="zh-CN" class="copy-zh">类会议</span><span lang="en" class="copy-en"> conference</span>)</cite></p>
             </div>
           </li>
           
@@ -317,7 +313,7 @@
             <div>
               <h3 id="paper-safenexus"><a href="#">Safenexus: Discovering and steering modality-universal safety neurons in mllms</a></h3>
               <p>Jian Yu, Fei Shen, Cong Wang, <strong>Jian Wang</strong>, Lu Jin, Xiaoyu Du, Jinhui Tang, Tat-Seng Chua</p>
-              <p><cite>AAAI (<strong class="ccf-a">CCF-A</strong>类会议)</cite></p>
+              <p><cite>AAAI (<strong class="ccf-a">CCF-A</strong><span lang="zh-CN" class="copy-zh">类会议</span><span lang="en" class="copy-en"> conference</span>)</cite></p>
             </div>
           </li>
 
@@ -327,9 +323,9 @@
       </section>
 
       <section class="section" id="Reviewer"
-               lang="en" aria-labelledby="reviewer-heading">
-        <h2 id="academic-service">Academic Service</h2>
-        <p><strong>Reviewer:</strong></p>
+               aria-labelledby="academic-service">
+        <h2 id="academic-service"><span lang="zh-CN" class="copy-zh">学术服务</span><span lang="en" class="copy-en">Academic Service</span></h2>
+        <p><strong><span lang="zh-CN" class="copy-zh">期刊审稿：</span><span lang="en" class="copy-en">Reviewer:</span></strong></p>
         <ul class="reviewer">
           <li>IEEE Transactions on Pattern Analysis and Machine Intelligence (<strong>TPAMI</strong>)</li>
           <li>IEEE Transactions on Information Forensics and Security (<strong>TIFS</strong>)</li>
@@ -345,12 +341,14 @@
     <footer>© Jian Wang</footer>
   </div>
   <script>
-    const languageButton = document.getElementById("bio-language");
+    const languageButton = document.getElementById("page-language");
     const chineseBio = document.getElementById("bio-zh-panel");
     const englishBio = document.getElementById("bio-en-panel");
 
     languageButton.addEventListener("click", () => {
       const showEnglish = englishBio.hidden;
+      document.documentElement.lang = showEnglish ? "en" : "zh-CN";
+      document.querySelector("nav").setAttribute("aria-label", showEnglish ? "Page navigation" : "页面导航");
       chineseBio.hidden = showEnglish;
       englishBio.hidden = !showEnglish;
       languageButton.textContent = showEnglish ? "中文" : "English";
